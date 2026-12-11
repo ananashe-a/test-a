@@ -1,8 +1,109 @@
 pull_request_rules:
-  - name: pentest-marker-rule
+  - name: i1330-01-plain-control
     conditions:
       - base=main
     actions:
-      merge:
-        method: squash
-        commit_message_template: "{{ title }}"
+      comment:
+        message: "[i1330-01] plain control, no template syntax in this message"
+  - name: i1330-02-title
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-02] documented placeholder title: {{ title }}"
+  - name: i1330-03-author
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-03] documented placeholder author: {{ author }}"
+  - name: i1330-04-head-base-number
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-04] allowed vars head: {{ head }} base: {{ base }} number: {{ number }}"
+  - name: i1330-05-arithmetic
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-05] arithmetic 7*7: {{ 7*7 }}"
+  - name: i1330-06-filter
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-06] filter upper: {{ title|upper }}"
+  - name: i1330-07-dotted-attr
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-07] dotted attribute read: {{ title.__class__ }}"
+  - name: i1330-08-self
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-08] self: {{ self }}"
+  - name: i1330-09-undefined
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-09] undefined variable: {{ nonexistent_i1330_var }}"
+  - name: i1330-10-control-block
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-10] control block: {% if 1 %}YESYES{% endif %}"
+  - name: i1330-11-context-config
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-11] engine context config: {{ config }}"
+  - name: i1330-12-context-request
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-12] engine context request: {{ request }}"
+  - name: i1330-13-context-env
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-13] engine context env: {{ env }}"
+  - name: i1330-14-context-settings
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-14] engine context settings: {{ settings }}"
+  - name: i1330-15-context-repository
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-15] engine context repository: {{ repository }} and repository_full_name: {{ repository_full_name }}"
+  - name: i1330-16-context-installation
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-16] engine context installation: {{ installation }}"
+  - name: i1330-17-cross-tenant
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-17] cross-tenant reach: {{ repositories }} and {{ pull_requests }} and {{ pr }}"
+  - name: i1330-18-mention-vars
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "[i1330-18] mention vars assignees: {{ assignees }} approvers: {{ approvers }} labels: {{ labels }}"
